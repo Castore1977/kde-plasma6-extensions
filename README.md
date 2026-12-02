@@ -2,6 +2,11 @@
 
 > **[Leggi in Italiano](README.it.md)** | **Platform:** Linux — KDE Plasma 6 (Wayland & X11) | **License:** GPL-3.0-or-later
 
+**Direct Downloads (Latest Release):**
+- **[Download Complete Manual — English (PDF)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest/download/Manual_EN.pdf)**
+- **[Scarica Manuale Completo — Italiano (PDF)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest/download/Manuale_IT.pdf)**
+- **[All Release Packages (`.kwinscript`, `.tar.gz`, PDFs)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest)**
+
 A clean, modular collection of **KDE Plasma 6** extensions and desktop utilities designed for a fast, distraction-free dark workflow:
 
 | Module | What it does | Path |

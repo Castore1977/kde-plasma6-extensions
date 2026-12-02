@@ -2,6 +2,11 @@
 
 > **[Read in English](README.md)** | **Piattaforma:** Linux — KDE Plasma 6 (Wayland & X11) | **Licenza:** GPL-3.0-or-later
 
+**Download Diretti (Ultima Release):**
+- **[Scarica Manuale Completo — Italiano (PDF)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest/download/Manuale_IT.pdf)**
+- **[Download Complete Manual — English (PDF)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest/download/Manual_EN.pdf)**
+- **[Tutti i pacchetti della Release (`.kwinscript`, `.tar.gz`, PDF)](https://github.com/Castore1977/kde-plasma6-extensions/releases/latest)**
+
 Una raccolta modulare di estensioni e utility per **KDE Plasma 6** pensata per un flusso di lavoro scuro, pulito e produttivo:
 
 | Modulo | Cosa fa | Cartella |
