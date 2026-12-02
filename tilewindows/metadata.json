@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "enricob"
+            }
+        ],
+        "Description": "Lightweight master/stack tiling: 2/3 main area, right third split in two, 4th window opens on a new virtual desktop.",
+        "Icon": "preferences-system-windows-script-test",
+        "Id": "tilewindows",
+        "License": "GPL-3.0-or-later",
+        "Name": "TileWindows",
+        "Version": "1.0"
+    },
+    "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+    "X-Plasma-API": "declarativescript"
+}

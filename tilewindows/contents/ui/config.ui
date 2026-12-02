@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>KWin::TileWindowsConfigForm</class>
+ <widget class="QWidget" name="KWin::TileWindowsConfigForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>420</width>
+    <height>180</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>TileWindows</string>
+  </property>
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="0">
+    <widget class="QLabel" name="labelEnabled">
+     <property name="text">
+      <string>Tiling abilitato:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QCheckBox" name="kcfg_tilingEnabled">
+     <property name="text">
+      <string>Attiva il tiling automatico</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="labelGap">
+     <property name="text">
+      <string>Spazio tra le finestre (px):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QSpinBox" name="kcfg_gap">
+     <property name="minimum">
+      <number>0</number>
+     </property>
+     <property name="maximum">
+      <number>64</number>
+     </property>
+     <property name="value">
+      <number>8</number>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="labelOverflow">
+     <property name="text">
+      <string>Overflow 4ª finestra:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QCheckBox" name="kcfg_autoCreateDesktop">
+     <property name="text">
+      <string>Crea un nuovo desktop virtuale quando un desktop ha già 3 finestre</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="labelCenter">
+     <property name="text">
+      <string>Finestre floating:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QCheckBox" name="kcfg_centerFloating">
+     <property name="text">
+      <string>Centra automaticamente dialoghi e finestre floating</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="labelDynamic">
+     <property name="text">
+      <string>Desktop dinamici:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QCheckBox" name="kcfg_dynamicDesktops">
+     <property name="text">
+      <string>Stile GNOME: mantieni un desktop vuoto a destra e rimuovi i desktop vuoti</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="labelSplitRatio">
+     <property name="text">
+      <string>Quota finestra principale:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="QComboBox" name="kcfg_splitRatio">
+     <item>
+      <property name="text">
+       <string>2/3 (67% - predefinito)</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>1/2 (50%)</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

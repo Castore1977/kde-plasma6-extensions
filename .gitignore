@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Personal theme backups created by tema-kde/recupera_tema_kde.sh
+tema-kde/backups/
+backups/
+
+# Build & release artifacts (distributed via GitHub Releases, not tracked in Git)
+dist/
+build/
+*.kwinscript
+*.tar.gz
+*.zip
+*.pdf
+
+# OS / Editor / Internal workflow files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.orchestrator/
+.agents/
+dashboard.html
+orchestrator.py
+.env
+.env.*
