@@ -15,7 +15,7 @@ This manual covers daily usage, keyboard shortcuts, settings, and troubleshootin
 - **3 windows:** Left **Main** area + right **Stack** split vertically in two (top/bottom), automatically respecting each window's minimum height.
 - **4th window (Overflow):** Automatically moved to an empty virtual desktop, or triggers creation of a new virtual desktop.
 - **Dynamic Virtual Desktops (GNOME-style):** Keeps an empty virtual desktop on the right and automatically cleans up empty intermediate desktops when windows close.
-- **Auto-switch to Left Desktop on Close:** When you close the last application on the current desktop, automatically switches to the nearest non-empty desktop to the left (stays put if all desktops to the left are empty or if you manually navigated to an empty desktop).
+- **Auto-switch to Occupied Desktop on Close:** When you close the last application on the current desktop, automatically switches to the nearest non-empty desktop to the left (falling back to the nearest non-empty desktop to the right if none exist to the left; stays put if all desktops are empty or if you manually navigated to an empty desktop).
 - **Floating & Dialog Windows:** Dialogs, utility popups, and windows that do not fit minimum size constraints are kept floating and automatically centered.
 - **Mouse Drag & Drop:** Dragging one tiled window onto another on the same desktop swaps their positions.
 
@@ -44,7 +44,7 @@ Open **System Settings → Window Management → KWin Scripts**, click the **gea
 | **4th-window overflow** | `On` | Creates a new virtual desktop when a desktop already has 3 tiled windows |
 | **Floating windows** | `On` | Automatically centers dialogs and floating windows |
 | **Dynamic desktops** | `On` | GNOME-style dynamic desktops (keeps an empty desktop on the right, removes empty ones) |
-| **Empty desktop after close** | `On` | Switches to the nearest non-empty desktop to the left when the last app on the current desktop closes |
+| **Empty desktop after close** | `On` | Switches to the nearest non-empty desktop (left first, fallback right) when the last app on the current desktop closes |
 | **Main window ratio** | `2/3 (67%)` | Choose between `2/3 (67%)` and `1/2 (50%)` for the left Main column |
 
 ---

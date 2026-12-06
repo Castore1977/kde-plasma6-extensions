@@ -112,7 +112,7 @@
    <item row="5" column="1">
     <widget class="QCheckBox" name="kcfg_switchToLeftOnEmpty">
      <property name="text">
-      <string>Torna al primo desktop non vuoto a sinistra quando chiudi l'ultima app</string>
+      <string>Passa al primo desktop non vuoto (a sinistra, fallback a destra) quando chiudi l'ultima app</string>
      </property>
      <property name="checked">
       <bool>true</bool>

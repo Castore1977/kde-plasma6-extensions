@@ -793,12 +793,18 @@ Item {
         if (isDesktopOccupied(d))
             return;
         var idx = desktopIndex(d);
-        if (idx <= 0)
+        if (idx < 0)
             return;
         var ds = Workspace.desktops;
         for (var i = idx - 1; i >= 0; i--) {
             if (isDesktopOccupied(ds[i])) {
                 Workspace.currentDesktop = ds[i];
+                return;
+            }
+        }
+        for (var j = idx + 1; j < ds.length; j++) {
+            if (isDesktopOccupied(ds[j])) {
+                Workspace.currentDesktop = ds[j];
                 return;
             }
         }

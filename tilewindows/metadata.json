@@ -11,7 +11,7 @@
         "Id": "tilewindows",
         "License": "GPL-3.0-or-later",
         "Name": "TileWindows",
-        "Version": "1.1"
+        "Version": "1.1.1"
     },
     "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
     "X-Plasma-API": "declarativescript"
