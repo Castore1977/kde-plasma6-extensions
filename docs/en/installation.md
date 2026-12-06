@@ -96,15 +96,23 @@ ls -l ~/.local/share/color-schemes/Breeze*.colors
 
 ## 5. Updating
 
-To update to a newer version:
+To update to a newer version (or sync a second PC):
 
 ```bash
 cd kde-plasma6-extensions
 git pull
-./install.sh
+./install.sh --tilewindows   # or ./install.sh for the full suite
 ```
 
 The installer automatically updates `tilewindows` via `kpackagetool6 -u`, refreshes the Aurorae themes, and updates the color schemes safely.
+
+To reload **TileWindows** immediately in KWin without logging out (as an alternative to toggling it in *System Settings → KWin Scripts*):
+
+```bash
+kwriteconfig6 --file kwinrc --group Plugins --key tilewindowsEnabled false && qdbus6 org.kde.KWin /KWin reconfigure
+sleep 0.5
+kwriteconfig6 --file kwinrc --group Plugins --key tilewindowsEnabled true && qdbus6 org.kde.KWin /KWin reconfigure
+```
 
 ---
 

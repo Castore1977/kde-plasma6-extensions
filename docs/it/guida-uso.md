@@ -15,6 +15,7 @@ Questo manuale descrive l'utilizzo quotidiano, le scorciatoie da tastiera, le op
 - **3 finestre:** Colonna sinistra **Main** + colonna destra **Stack** divisa verticalmente in due (sopra/sotto), adattandosi automaticamente all'altezza minima delle finestre.
 - **4ª finestra (Overflow):** Viene spostata automaticamente su un desktop virtuale vuoto oppure crea un nuovo desktop virtuale.
 - **Desktop virtuali dinamici (stile GNOME):** Mantiene sempre un desktop vuoto a destra e rimuove automaticamente i desktop vuoti intermedi quando chiudi le finestre.
+- **Ritorno automatico al desktop a sinistra:** Quando chiudi l'ultima applicazione sul desktop corrente, passa automaticamente al primo desktop non vuoto a sinistra (resta sul desktop corrente se sono tutti vuoti a sinistra o se ti sei spostato manualmente su un desktop vuoto).
 - **Finestre floating e dialoghi:** Dialoghi, finestre di utilità e finestre non ridimensionabili vengono lasciate flottanti e centrate automaticamente.
 - **Drag & Drop con il mouse:** Trascinando una finestra tiled sopra un'altra sullo stesso desktop, le due finestre si scambiano di posizione.
 
@@ -43,6 +44,7 @@ Apri **Impostazioni di sistema → Gestione delle finestre → Script di KWin** 
 | **Overflow 4ª finestra** | `Attivo` | Crea un nuovo desktop virtuale quando un desktop ha già 3 finestre |
 | **Finestre floating** | `Attivo` | Centra automaticamente dialoghi e finestre floating |
 | **Desktop dinamici** | `Attivo` | Comportamento stile GNOME (desktop vuoto a destra, rimozione automatica dei vuoti) |
+| **Desktop vuoto dopo chiusura** | `Attivo` | Torna al primo desktop non vuoto a sinistra quando chiudi l'ultima app sul desktop corrente |
 | **Quota finestra principale** | `2/3 (67%)` | Scegli tra `2/3 (67%)` e `1/2 (50%)` per la colonna principale |
 
 ---

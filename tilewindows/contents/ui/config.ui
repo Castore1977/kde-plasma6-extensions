@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>180</height>
+    <height>220</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -103,13 +103,30 @@
     </widget>
    </item>
    <item row="5" column="0">
+    <widget class="QLabel" name="labelSwitchLeft">
+     <property name="text">
+      <string>Desktop vuoto dopo chiusura:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="QCheckBox" name="kcfg_switchToLeftOnEmpty">
+     <property name="text">
+      <string>Torna al primo desktop non vuoto a sinistra quando chiudi l'ultima app</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="0">
     <widget class="QLabel" name="labelSplitRatio">
      <property name="text">
       <string>Quota finestra principale:</string>
      </property>
     </widget>
    </item>
-   <item row="5" column="1">
+   <item row="6" column="1">
     <widget class="QComboBox" name="kcfg_splitRatio">
      <item>
       <property name="text">

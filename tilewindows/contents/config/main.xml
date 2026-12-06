@@ -27,5 +27,8 @@
     <entry name="dynamicDesktops" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="switchToLeftOnEmpty" type="Bool">
+      <default>true</default>
+    </entry>
   </group>
 </kcfg>

@@ -14,6 +14,8 @@ Item {
     property bool autoCreateDesktop: true
     property bool centerFloating: true
     property bool dynamicDesktops: true
+    property bool switchToLeftOnEmpty: true
+    property var pendingEmptyDesktop: null
 
     property var lists: new Map()         // VirtualDesktop -> Window[]
     property var floating: new Set()      // Window
@@ -42,6 +44,7 @@ Item {
         autoCreateDesktop = KWin.readConfig("autoCreateDesktop", true);
         centerFloating = KWin.readConfig("centerFloating", true);
         dynamicDesktops = KWin.readConfig("dynamicDesktops", true);
+        switchToLeftOnEmpty = KWin.readConfig("switchToLeftOnEmpty", true);
     }
 
     function desktopId(d) {
@@ -419,6 +422,11 @@ Item {
     }
 
     function untrackWindow(w) {
+        var wasTracked = tracked.has(w);
+        var cur = Workspace.currentDesktop;
+        var occupying = wasTracked && isOccupyingWindow(w);
+        var wasOnCurrent = Boolean(cur && w && !w.onAllDesktops && w.desktops && w.desktops.indexOf(cur) >= 0);
+
         disconnectWin(w);
         tracked.delete(w);
         floating.delete(w);
@@ -426,14 +434,26 @@ Item {
         targets.delete(w);
         minH.delete(w);
         var d = removeFromLists(w);
-        if (d)
+        if (d) {
+            if (d === cur)
+                wasOnCurrent = true;
             retile(d);
+        }
+        if (switchToLeftOnEmpty && occupying && wasOnCurrent && !isDesktopOccupied(cur, w)) {
+            pendingEmptyDesktop = cur;
+            switchLeftTimer.restart();
+        }
         scheduleDynamicDesktops();
     }
 
     function onWindowAdded(w) {
         if (!w || tracked.has(w))
             return;
+        if (pendingEmptyDesktop && isOccupyingWindow(w) &&
+            w.desktops && w.desktops.indexOf(pendingEmptyDesktop) >= 0) {
+            switchLeftTimer.stop();
+            pendingEmptyDesktop = null;
+        }
         trackWindow(w);
         if (tilingEnabled) {
             if (isTileable(w)) {
@@ -744,18 +764,44 @@ Item {
         retile(d);
     }
 
-    function isDesktopOccupied(d) {
+    function isOccupyingWindow(w) {
+        if (!w)
+            return false;
+        return !w.onAllDesktops && !w.specialWindow && !w.popupWindow && !w.skipTaskbar;
+    }
+
+    function isDesktopOccupied(d, excludeWin) {
         if (!d)
             return false;
         var allWs = Workspace.windows;
         for (var i = 0; i < allWs.length; i++) {
             var w = allWs[i];
-            if (!w.onAllDesktops && !w.specialWindow && !w.popupWindow && !w.skipTaskbar &&
-                w.desktops.indexOf(d) >= 0) {
+            if (w !== excludeWin && isOccupyingWindow(w) && w.desktops.indexOf(d) >= 0) {
                 return true;
             }
         }
         return false;
+    }
+
+    function performSwitchLeftIfEmpty() {
+        var d = pendingEmptyDesktop;
+        pendingEmptyDesktop = null;
+        if (!switchToLeftOnEmpty || !d || moving)
+            return;
+        if (Workspace.currentDesktop !== d)
+            return;
+        if (isDesktopOccupied(d))
+            return;
+        var idx = desktopIndex(d);
+        if (idx <= 0)
+            return;
+        var ds = Workspace.desktops;
+        for (var i = idx - 1; i >= 0; i--) {
+            if (isDesktopOccupied(ds[i])) {
+                Workspace.currentDesktop = ds[i];
+                return;
+            }
+        }
     }
 
     function scheduleDynamicDesktops() {
@@ -804,6 +850,13 @@ Item {
     }
 
     Timer {
+        id: switchLeftTimer
+        interval: 120
+        repeat: false
+        onTriggered: root.performSwitchLeftIfEmpty()
+    }
+
+    Timer {
         id: dynamicDesktopTimer
         interval: 80
         repeat: false
@@ -828,7 +881,13 @@ Item {
         target: Workspace
         function onWindowAdded(w) { root.onWindowAdded(w); }
         function onWindowRemoved(w) { root.untrackWindow(w); }
-        function onCurrentDesktopChanged() { root.scheduleDynamicDesktops(); }
+        function onCurrentDesktopChanged() {
+            if (root.pendingEmptyDesktop && Workspace.currentDesktop !== root.pendingEmptyDesktop) {
+                switchLeftTimer.stop();
+                root.pendingEmptyDesktop = null;
+            }
+            root.scheduleDynamicDesktops();
+        }
         function onScreensChanged() { workareaTimer.restart(); }
         function onVirtualScreenSizeChanged() { workareaTimer.restart(); }
         function onDesktopLayoutChanged() { workareaTimer.restart(); }
@@ -910,6 +969,9 @@ Item {
 
     Component.onDestruction: {
         alive = false;
+        switchLeftTimer.stop();
+        dynamicDesktopTimer.stop();
+        workareaTimer.stop();
         var keys = Array.from(verifyTimers.keys());
         for (var i = 0; i < keys.length; i++)
             cancelVerify(keys[i]);
